@@ -82,7 +82,7 @@ To add more uuids see the examples below:
 
 **Got more questions?**
 
-Feel free to join the [Discord server](https://discord.gabereal.co.uk)
+Send me an email, Gabe_Reals@hotmail.com
 
 ## Gallery
 
