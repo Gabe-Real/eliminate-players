@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -27,7 +28,8 @@ public class ClientCommandSourceMixin {
             if (EliminatePlayers.bannedUuids.contains(playerListEntry.getProfile().getId()))
                 list.add(playerListEntry.getProfile().getName());
         }
-        original.removeAll(list);
-        return original;
+        List<String> filtered = new ArrayList<>(original);
+        filtered.removeAll(list);
+        return filtered;
     }
 }

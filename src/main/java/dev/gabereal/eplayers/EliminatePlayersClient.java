@@ -1,9 +1,9 @@
 package dev.gabereal.eplayers;
 
+import dev.gabereal.eplayers.network.ConfigCheckPayload;
+import dev.gabereal.eplayers.network.ConfigResponsePayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
-import net.minecraft.network.PacketByteBuf;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,30 +13,20 @@ public class EliminatePlayersClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ClientPlayNetworking.registerGlobalReceiver(EliminatePlayers.CONFIG_CHECK_PACKET, (client, handler, buf, responseSender) -> {
+        ClientPlayNetworking.registerGlobalReceiver(ConfigCheckPayload.ID, (payload, context) -> {
             EliminatePlayers.LOGGER.info("Received config check from server");
 
-            int count = buf.readInt();
-            List<String> serverUuids = new ArrayList<>();
-
-            for (int i = 0; i < count; i++) {
-                serverUuids.add(buf.readString());
-            }
-
-            EliminatePlayers.LOGGER.info("Server sent {} UUIDs", count);
+            List<String> serverUuids = payload.uuids();
+            EliminatePlayers.LOGGER.info("Server sent {} UUIDs", serverUuids.size());
 
             if (EliminatePlayers.bannedUuids.isEmpty()) {
                 EliminatePlayers.LOGGER.warn("Client config appears to be empty, this will cause a mismatch");
             }
 
             boolean matches = compareConfigs(serverUuids);
-
             EliminatePlayers.LOGGER.info("Config comparison result: {}", matches ? "MATCH" : "MISMATCH");
 
-            PacketByteBuf response = PacketByteBufs.create();
-            response.writeBoolean(matches);
-
-            ClientPlayNetworking.send(EliminatePlayers.CONFIG_RESPONSE_PACKET, response);
+            context.responseSender().sendPacket(new ConfigResponsePayload(matches));
         });
     }
 

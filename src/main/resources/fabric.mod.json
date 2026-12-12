@@ -8,8 +8,8 @@
 		"User not found: not real"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/Gabe-Real/eliminate-players",
+		"sources": "https://github.com/Gabe-Real/eliminate-players"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/eliminateplayers/icon.png",
@@ -20,9 +20,6 @@
 		],
 		"client": [
 			"dev.gabereal.eplayers.EliminatePlayersClient"
-		],
-		"pre_launch": [
-			"dev.gabereal.eplayers.EliminatePlayersPreLaunch"
 		]
 	},
 	"mixins": [
@@ -30,8 +27,8 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.16.14",
-		"minecraft": "~1.20.1",
-		"java": ">=17",
+		"minecraft": ">=1.21 <1.21.2",
+		"java": ">=21",
 		"fabric-api": "*"
 	}
 }

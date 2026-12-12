@@ -1,7 +1,7 @@
 {
 	"required": true,
 	"package": "dev.gabereal.eplayers.mixin",
-	"compatibilityLevel": "JAVA_17",
+	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"EntityArgumentTypeMixin",
 		"LivingEntityMixin",
@@ -16,6 +16,7 @@
 	},
 	"client": [
 		"AbstractClientPlayerEntityMixin",
+		"EntityRenderDispatcherMixin",
 		"ClientCommandSourceMixin",
 		"LivingEntityRendererMixin",
 		"PlayerEntityRendererMixin",

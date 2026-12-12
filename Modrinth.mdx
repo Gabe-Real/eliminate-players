@@ -1,20 +1,34 @@
 # Modrinth
 
-If you're seeing this, this means that you have mismatched config and is using the Modrinth launcher.and
+If you're seeing this, your Eliminate Players config doesn't match the server's and you're using the Modrinth App.
 
 ## How to fix
 
-1. Open your file explorer
-2. In the top bar type `%appdata%` and hit enter
-3. Scroll until you find the ModrinthApp folder and open it.
-4. Go to the profiles folder and find your profile.
-5. Once you're in your profile go to config → `eliminateplayers.json` and change the banned uuid to the matching one.
+### The easy way
+
+1. Open the Modrinth App and go to your profile (the one you play on the server with).
+2. Click the **⋮** menu (or right-click the profile) and choose **Open folder**.
+3. Open the `config` folder, then open `eliminateplayers.json` in Notepad or any text editor.
+4. Change the `bannedUuids` list so it matches the one shown on the kick screen.
+5. Save the file and **restart your game** - the config is only read when the game starts.
+
+### Finding the folder manually
+
+If you can't find the button, the profile folders live here:
+
+| System | Folder |
+|---|---|
+| Windows | `%appdata%\ModrinthApp\profiles\<your profile>\config` |
+| macOS | `~/Library/Application Support/ModrinthApp/profiles/<your profile>/config` |
+| Linux | `~/.local/share/ModrinthApp/profiles/<your profile>/config` |
+
+On Windows, press `Win + R`, paste the path in (with your profile's name), and hit enter.
 
 ## Adding more
 
-If you wish to add more uuids to the json, simply add a comma after the first uuid then continue as usual.
+If you need more than one UUID, put a comma after each entry except the last one.
 
-For example:
+One player:
 
 ```JSON
 {
@@ -24,13 +38,23 @@ For example:
 }
 ```
 
+Two players:
+
 ```JSON
 {
   "bannedUuids": [
-    "d0815131-c51a-4831-b973-f69da01e6326", ← add comma
-    "add-your-uuid-here" ← add your uuid here
+    "d0815131-c51a-4831-b973-f69da01e6326",
+    "069a79f4-44e9-4726-a5be-fca90e38aaf5"
   ]
 }
 ```
 
-Please make sure to remove the comments before launching your game or else you will crash!
+The list has to match the server's **exactly** - same UUIDs, no extras. The order doesn't matter.
+
+You might also see a `hiddenLeaveNames` list in the file. That one only matters on the server, so you can leave it as it is.
+
+## Still not working?
+
+- If the game crashes or the file resets, you've probably got a missing or extra comma. Paste the file into [jsonlint.com](https://jsonlint.com) to check it.
+- Make sure you edited the config for the **same profile** you're launching.
+- Still stuck? Ask in the [Discord](https://discord.gabereal.co.uk).

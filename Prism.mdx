@@ -1,1 +1,64 @@
-## To come later! For now just follow the modrinth instruction but with Prism in mind.
+# Prism Launcher
+
+If you're seeing this, your Eliminate Players config doesn't match the server's and you're using Prism Launcher.
+
+## How to fix
+
+### The easy way
+
+1. Open Prism Launcher and click your instance (the one you play on the server with) once to select it.
+2. Click **Folder** in the menu on the right (or right-click the instance and choose **Folder**).
+3. Open the `minecraft` folder (on older versions of Prism it's called `.minecraft`), then the `config` folder.
+4. Open `eliminateplayers.json` in Notepad or any text editor.
+5. Change the `bannedUuids` list so it matches the one shown on the kick screen.
+6. Save the file and **restart your game** - the config is only read when the game starts.
+
+### Finding the folder manually
+
+If you can't find the button, the instance folders live here:
+
+| System | Folder |
+|---|---|
+| Windows | `%appdata%\PrismLauncher\instances\<your instance>\minecraft\config` |
+| macOS | `~/Library/Application Support/PrismLauncher/instances/<your instance>/minecraft/config` |
+| Linux | `~/.local/share/PrismLauncher/instances/<your instance>/minecraft/config` |
+| Linux (Flatpak) | `~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/<your instance>/minecraft/config` |
+
+On Windows, press `Win + R`, paste the path in (with your instance's name), and hit enter. If `minecraft` isn't there, try `.minecraft` instead.
+
+If you installed Prism in portable mode, the `instances` folder is next to the Prism program instead.
+
+## Adding more
+
+If you need more than one UUID, put a comma after each entry except the last one.
+
+One player:
+
+```JSON
+{
+  "bannedUuids": [
+    "d0815131-c51a-4831-b973-f69da01e6326"
+  ]
+}
+```
+
+Two players:
+
+```JSON
+{
+  "bannedUuids": [
+    "d0815131-c51a-4831-b973-f69da01e6326",
+    "069a79f4-44e9-4726-a5be-fca90e38aaf5"
+  ]
+}
+```
+
+The list has to match the server's **exactly** - same UUIDs, no extras. The order doesn't matter.
+
+You might also see a `hiddenLeaveNames` list in the file. That one only matters on the server, so you can leave it as it is.
+
+## Still not working?
+
+- If the game crashes or the file resets, you've probably got a missing or extra comma. Paste the file into [jsonlint.com](https://jsonlint.com) to check it.
+- Make sure you edited the config for the **same instance** you're launching.
+- Still stuck? Ask in the [Discord](https://discord.gabereal.co.uk).

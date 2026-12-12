@@ -47,7 +47,7 @@ public abstract class PlayerManagerMixin {
 
             if ("multiplayer.player.left".equals(key) &&
                     maybeText.isPresent() &&
-                    ((Text) maybeText.get()).getString().contains("Mouthpiece")) {
+                    EliminatePlayers.isHiddenLeaveName(((Text) maybeText.get()).getString())) {
                 ci.cancel();
             }
         }
